@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIIT RidePool — Bhopal Campus Cab &amp; Auto Pooling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <style id="dynamicThemeStyles"></style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-indigo-950 text-white sticky top-0 z-30 border-b border-indigo-900 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-teal-400 text-indigo-950 flex items-center justify-center font-extrabold shrink-0 shadow-sm">
+          <i data-lucide="car-front" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight truncate">IIIT RidePool</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-400/15 text-teal-300 border border-teal-400/30">Bhopal</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Campus &amp; Hostel Cab / Auto Sharing (2–4 Seaters)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnTheme" type="button" title="Customize Theme" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-xs font-medium text-indigo-100 border border-indigo-800 transition cursor-pointer">
+          <i data-lucide="palette" class="w-4 h-4 text-teal-400"></i>
+          <span class="hidden md:inline">Theme</span>
+        </button>
+        <button id="btnProfile" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-xs font-medium text-indigo-100 border border-indigo-800 transition">
+          <i data-lucide="user-circle" class="w-4 h-4 text-teal-400"></i>
+          <span id="headerUserName">Ritesh Shivhare</span>
+        </button>
+        <button id="btnOpenPost" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-indigo-950 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Post a Trip</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-2 border-t border-indigo-900/80">
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
+        <button data-tab="all" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-teal-400 text-teal-300 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>All Pools</span>
+          <span id="badgeAllCount" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-900 text-indigo-100">0</span>
+        </button>
+        <button data-tab="my" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="ticket" class="w-4 h-4"></i>
+          <span>My Trips</span>
+          <span id="badgeMyCount" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-900 text-indigo-200">0</span>
+        </button>
+        <button data-tab="hubs" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Bhopal Hubs &amp; Fares</span>
+        </button>
+      </nav>
+      <button id="btnResetDemo" type="button" class="text-[11px] text-indigo-300 hover:text-teal-300 py-2 whitespace-nowrap transition">
+        Reset Demo
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- Course / Student Identification Banner (Visible on Home Page) -->
+    <div id="studentCourseBanner" class="bg-white/90 rounded-2xl border border-slate-200 px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-bold text-slate-900">Name: <span id="bannerName" class="font-semibold text-slate-700">Ritesh Shivhare</span></span>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <span class="font-bold text-slate-900">Scholar No: <span id="bannerScholar" class="font-semibold text-slate-700">26U010041</span></span>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">FoCP (CSE-1003)</span>
+      </div>
+      <button id="btnEditBannerProfile" type="button" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer">Edit Details</button>
+    </div>
+
+    <!-- VIEW: ALL POOLS & MY TRIPS -->
+    <section id="viewPools" class="space-y-5">
+
+      <!-- Search & Filter Card -->
+      <div id="filterPanel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900">Find a Campus Cab or Auto Pool</h1>
+            <p class="text-xs text-slate-500">Split fares to Rani Kamalapati, Bhopal Jn, ISBT, Airport &amp; Hostels. <span class="font-semibold text-indigo-700">2, 3 &amp; 4 seaters only (1-seater excluded).</span></p>
+          </div>
+          <button id="btnClearFilters" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline underline-offset-2">
+            Clear filters
+          </button>
+        </div>
+
+        <!-- From / Swap / To / Date / Exact Time -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-3">
+            <div class="flex items-center justify-between mb-1">
+              <label for="filterFrom" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">From</label>
+              <button id="btnLocateFilter" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                <i data-lucide="locate-fixed" class="w-3 h-3"></i>
+                <span>Use Current</span>
+              </button>
+            </div>
+            <select id="filterFrom" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">Any Pickup Point</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-1 flex justify-center">
+            <button id="btnSwapFilter" type="button" title="Swap From and To" class="w-10 h-10 rounded-xl border border-slate-200 bg-slate-100 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 flex items-center justify-center transition">
+              <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="filterTo" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">To</label>
+            <select id="filterTo" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">Any Destination</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="filterDate" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Date</label>
+            <input id="filterDate" type="date" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="filterExactTime" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Exact Time (±30m)</label>
+            <input id="filterExactTime" type="time" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Quick Route Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase shrink-0">Popular:</span>
+          <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="Rani Kamalapati Station (RKMP)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → RKMP</button>
+          <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="Bhopal Junction (BPL)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → Bhopal Jn</button>
+          <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="Raja Bhoj Airport (BHO)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → Airport</button>
+          <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="ISBT Bhopal" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → ISBT</button>
+          <button type="button" data-preset-from="BHEL Hostel" data-preset-to="Rani Kamalapati Station (RKMP)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">BHEL Hostel → RKMP</button>
+        </div>
+
+        <!-- Secondary Filters: Seat Capacity (2, 3, 4), Time Slot, Open Only, Sort -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600">Seats:</span>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Seat Capacity Filter">
+              <button type="button" data-seat-filter="all" class="seat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm">All (2–4)</button>
+              <button type="button" data-seat-filter="2" class="seat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">2 Seats</button>
+              <button type="button" data-seat-filter="3" class="seat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">3 Seats (Auto)</button>
+              <button type="button" data-seat-filter="4" class="seat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">4 Seats (Cab)</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="filterTimeSlot" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Any Time</option>
+              <option value="morning">Morning (05:00–11:59)</option>
+              <option value="afternoon">Afternoon (12:00–16:59)</option>
+              <option value="evening">Evening (17:00–20:59)</option>
+              <option value="night">Night (21:00–04:59)</option>
+            </select>
+
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="filterOnlyOpen" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Open seats only</span>
+            </label>
+
+            <select id="sortBy" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="soonest">Sort: Soonest</option>
+              <option value="cheapest">Sort: Lowest Split Fare</option>
+              <option value="seats">Sort: Most Seats Left</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Summary Bar -->
+      <div class="flex items-center justify-between px-1">
+        <p id="resultsSummary" class="text-xs sm:text-sm font-semibold text-slate-600">Showing upcoming pools</p>
+        <div class="text-xs text-slate-500 hidden sm:block">Tip: Post your ride early so IIIT batchmates can split the fare</div>
+      </div>
+
+      <!-- Trip Cards Grid -->
+      <div id="tripsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
+          <i data-lucide="car" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-800">No matching pools found</h3>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Be the first from your hostel or block to post this route. Other IIIT &amp; campus students heading the same way can join in seconds.</p>
+        <button id="btnEmptyPost" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-indigo-950 font-bold text-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Post This Trip</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: BHOPAL HUBS & FARES -->
+    <section id="viewHubs" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
+        <h2 class="text-lg font-bold text-slate-900">Bhopal Transit Hubs &amp; MANIT Pickup Points</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Reference distances from MANIT Bhopal and typical total auto/cab fares before splitting across 2, 3, or 4 students.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="hubsGrid"></div>
+
+      <div class="bg-indigo-950 text-indigo-100 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center gap-2 text-teal-400 font-bold text-sm">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span>Campus &amp; Hostel Pickup Spots Supported</span>
+        </div>
+        <div class="flex flex-wrap gap-2" id="campusSpotsList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POST TRIP MODAL -->
+  <div id="modalPost" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="navigation" class="w-5 h-5 text-teal-400"></i>
+          <h2 class="font-bold text-base">Post a Cab / Auto Pool</h2>
+        </div>
+        <button id="btnClosePost" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="formPostTrip" class="p-5 space-y-4">
+        <div id="postError" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium px-3 py-2"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="postFrom" class="block text-xs font-semibold text-slate-700">From</label>
+              <button id="btnLocatePost" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                <i data-lucide="locate-fixed" class="w-3 h-3"></i>
+                <span>Current</span>
+              </button>
+            </div>
+            <select id="postFrom" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div>
+            <label for="postTo" class="block text-xs font-semibold text-slate-700 mb-1">To</label>
+            <select id="postTo" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="postDate" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="postDate" type="date" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="postTime" class="block text-xs font-semibold text-slate-700 mb-1">Departure Time</label>
+            <input id="postTime" type="time" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Seat Capacity: 2, 3, 4 ONLY (1-seater excluded) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-slate-700">Pool Seat Capacity</label>
+            <span class="text-[11px] font-medium text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">1-seater excluded</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" id="postSeatSelector">
+            <button type="button" data-cap="2" class="cap-btn py-2.5 px-3 rounded-xl border text-center transition">
+              <div class="text-sm font-bold">2 Seats</div>
+              <div class="text-[11px] text-slate-500">Compact Pool</div>
+            </button>
+            <button type="button" data-cap="3" class="cap-btn py-2.5 px-3 rounded-xl border text-center transition">
+              <div class="text-sm font-bold">3 Seats</div>
+              <div class="text-[11px] text-slate-500">Auto (Rapido/Local)</div>
+            </button>
+            <button type="button" data-cap="4" class="cap-btn py-2.5 px-3 rounded-xl border text-center transition">
+              <div class="text-sm font-bold">4 Seats</div>
+              <div class="text-[11px] text-slate-500">Cab (Mini/Sedan)</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="postSeatsOpen" class="block text-xs font-semibold text-slate-700 mb-1">Seats Available to Join</label>
+            <select id="postSeatsOpen" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div>
+            <label for="postFare" class="block text-xs font-semibold text-slate-700 mb-1">Est. Total Fare (₹)</label>
+            <input id="postFare" type="number" min="40" max="2500" step="10" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p id="postSplitPreview" class="text-[11px] text-emerald-700 font-semibold mt-1">~₹0 / student</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="postName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+            <input id="postName" type="text" required placeholder="e.g., Aarav Sharma" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="postContact" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Contact</label>
+            <input id="postContact" type="text" required placeholder="e.g., +91 98xxx xxxxx" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="postNote" class="block text-xs font-semibold text-slate-700 mb-1">Pickup / Luggage Note (Optional)</label>
+          <input id="postNote" type="text" placeholder="e.g., 1 cabin bag, catching Shatabdi Express" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btnCancelPost" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-indigo-950 text-xs sm:text-sm font-bold shadow-sm">Publish Pool</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JOIN TRIP MODAL -->
+  <div id="modalJoin" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <h2 class="font-bold text-base">Join This Pool</h2>
+        <button id="btnCloseJoin" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formJoinTrip" class="p-5 space-y-4">
+        <div id="joinTripSummary" class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs text-slate-800 space-y-1"></div>
+
+        <div>
+          <label for="joinName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+          <input id="joinName" type="text" required placeholder="e.g., Riya Verma (H7)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label for="joinSeats" class="block text-xs font-semibold text-slate-700 mb-1">Seats Needed</label>
+          <select id="joinSeats" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+        </div>
+
+        <div>
+          <label for="joinNote" class="block text-xs font-semibold text-slate-700 mb-1">Pickup Note (Optional)</label>
+          <input id="joinNote" type="text" placeholder="e.g., Waiting near NTB portico" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btnCancelJoin" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold">Confirm Seat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="modalProfile" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <h2 class="font-bold text-base">Student Profile</h2>
+        <button id="btnCloseProfile" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formProfile" class="p-5 space-y-4">
+        <div>
+          <label for="profileName" class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
+          <input id="profileName" type="text" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="profileScholar" class="block text-xs font-semibold text-slate-700 mb-1">Scholar Number</label>
+          <input id="profileScholar" type="text" placeholder="e.g., 26U02001" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="profileHostel" class="block text-xs font-semibold text-slate-700 mb-1">Hostel / Block</label>
+          <input id="profileHostel" type="text" placeholder="e.g., Hostel 6 / P&T Hostel" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-indigo-950 text-sm font-bold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- THEME CUSTOMIZER MODAL -->
+  <div id="modalTheme" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="palette" class="w-5 h-5 text-teal-400"></i>
+          <h2 class="font-bold text-base">Customize App Theme</h2>
+        </div>
+        <button id="btnCloseTheme" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-5">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Exclusive Presets</label>
+          <div class="grid grid-cols-2 gap-2" id="themePresetsGrid"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Custom Color Mix</label>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input id="customHeaderColor" type="color" value="#1e1b4b" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent" />
+              <span class="text-[11px] font-semibold text-slate-700">Header</span>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input id="customPrimaryColor" type="color" value="#4f46e5" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent" />
+              <span class="text-[11px] font-semibold text-slate-700">Buttons</span>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input id="customAccentColor" type="color" value="#2dd4bf" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent" />
+              <span class="text-[11px] font-semibold text-slate-700">Accent</span>
+            </label>
+          </div>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-700">Dark Background Surface</span>
+            <input id="customDarkMode" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button id="btnResetTheme" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline">Reset to Default</button>
+          <button id="btnDoneTheme" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LOCATION PICKER MODAL (Fallback when GPS is blocked/unavailable) -->
+  <div id="modalLocate" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="locate-fixed" class="w-5 h-5 text-teal-400"></i>
+          <h2 class="font-bold text-base">Select Your Current Spot</h2>
+        </div>
+        <button id="btnCloseLocate" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p id="locateModalHint" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          Browser GPS is blocked here (or disabled in site permissions). Tap your current location below—automatic GPS detection works on your live HTTPS link when location permission is allowed.
+        </p>
+        <div id="locateQuickGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-indigo-950 text-white px-4 py-3 rounded-xl shadow-lg border border-indigo-800 text-xs sm:text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'iiit_ridepool_v3';
+      const TODAY = '2026-11-27';
+      const TOMORROW = '2026-11-28';
+      const DAY_AFTER = '2026-11-29';
+
+      const LOCATIONS = [
+        { name: 'MANIT Main Gate', group: 'Campus & Hostels', lat: 23.2145, lng: 77.4077 },
+        { name: 'NTB (New Teaching Block), MANIT', group: 'Campus & Hostels', lat: 23.2128, lng: 77.4088 },
+        { name: 'MPSTEP, MANIT', group: 'Campus & Hostels', lat: 23.2152, lng: 77.4060 },
+        { name: 'MANIT Hostel Area (H1-H10)', group: 'Campus & Hostels', lat: 23.2105, lng: 77.4055 },
+        { name: 'BHEL Hostel', group: 'Campus & Hostels', lat: 23.2310, lng: 77.4520 },
+        { name: 'P&T Hostel', group: 'Campus & Hostels', lat: 23.2245, lng: 77.4040 },
+        { name: 'Rani Kamalapati Station (RKMP)', group: 'Bhopal Transit Hubs', lat: 23.2216, lng: 77.4401 },
+        { name: 'Bhopal Junction (BPL)', group: 'Bhopal Transit Hubs', lat: 23.2664, lng: 77.4138 },
+        { name: 'Sant Hirdaram Nagar (Bairagarh)', group: 'Bhopal Transit Hubs', lat: 23.2719, lng: 77.3396 },
+        { name: 'ISBT Bhopal', group: 'Bhopal Transit Hubs', lat: 23.2286, lng: 77.4377 },
+        { name: 'Nadra Bus Stand', group: 'Bhopal Transit Hubs', lat: 23.2646, lng: 77.4090 },
+        { name: 'Raja Bhoj Airport (BHO)', group: 'Bhopal Transit Hubs', lat: 23.2875, lng: 77.3375 },
+        { name: 'DB City Mall / MP Nagar', group: 'Bhopal City Spots', lat: 23.2332, lng: 77.4304 },
+        { name: 'New Market', group: 'Bhopal City Spots', lat: 23.2356, lng: 77.4013 },
+        { name: 'Board Office Square', group: 'Bhopal City Spots', lat: 23.2314, lng: 77.4337 },
+        { name: 'AIIMS Bhopal', group: 'Bhopal City Spots', lat: 23.2067, lng: 77.4586 },
+        { name: 'Kolar Road', group: 'Bhopal City Spots', lat: 23.1865, lng: 77.4200 },
+        { name: 'BHEL (Piplani)', group: 'Bhopal City Spots', lat: 23.2400, lng: 77.4650 },
+        { name: 'Upper Lake / Boat Club', group: 'Bhopal City Spots', lat: 23.2496, lng: 77.3860 }
+      ];
+
+      const HUB_DATA = [
+        {
+          name: 'Rani Kamalapati Station (RKMP)',
+          tag: 'Railway Station',
+          distance: '~5 km from MANIT',
+          duration: '12–15 mins',
+          autoFare: '₹110 – ₹140',
+          cabFare: '₹160 – ₹210',
+          note: 'Formerly Habibganj. Closest major rail hub to MANIT & Link Road No. 3.'
+        },
+        {
+          name: 'Bhopal Junction (BPL)',
+          tag: 'Railway Station',
+          distance: '~9–10 km from MANIT',
+          duration: '20–25 mins',
+          autoFare: '₹150 – ₹200',
+          cabFare: '₹200 – ₹300',
+          note: 'Old City / Hamidia Road side. Best pooled in 3–4 seaters to cut cost.'
+        },
+        {
+          name: 'ISBT Bhopal',
+          tag: 'Bus Terminal',
+          distance: '~7–8 km from MANIT',
+          duration: '20–25 mins',
+          autoFare: '₹120 – ₹150',
+          cabFare: '₹200 – ₹250',
+          note: 'Inter-State Bus Terminal near Habibganj / Board Office route.'
+        },
+        {
+          name: 'Raja Bhoj Airport (BHO)',
+          tag: 'Airport',
+          distance: '~16–20 km from MANIT',
+          duration: '30–40 mins',
+          autoFare: '₹320 – ₹380',
+          cabFare: '₹420 – ₹520',
+          note: 'Gandhi Nagar / Bairagarh side. 4-seater cab pools save ₹300+ per student.'
+        }
+      ];
+
+      const INITIAL_TRIPS = [
+        {
+          id: 'trip_1',
+          from: 'MANIT Main Gate',
+          to: 'Rani Kamalapati Station (RKMP)',
+          date: TODAY,
+          time: '18:30',
+          capacity: 3,
+          vehicle: 'Auto',
+          seatsLeft: 2,
+          totalFare: 130,
+          posterName: 'Aarav Sharma',
+          posterHostel: 'H6, MANIT',
+          contact: '+91 98260 11204',
+          note: 'Catching 19:25 Shatabdi; 1 backpack only',
+          passengers: [{ name: 'Aarav Sharma (Host)', seats: 1, isMe: false }],
+          createdByMe: false,
+          joinedByMe: false
+        },
+        {
+          id: 'trip_2',
+          from: 'NTB (New Teaching Block), MANIT',
+          to: 'Bhopal Junction (BPL)',
+          date: TODAY,
+          time: '20:15',
+          capacity: 4,
+          vehicle: 'Cab',
+          seatsLeft: 2,
+          totalFare: 240,
+          posterName: 'Priya Verma',
+          posterHostel: 'H7, MANIT',
+          contact: '+91 97550 34891',
+          note: 'Leaving right after evening lab, 2 trolley bags max',
+          passengers: [
+            { name: 'Priya Verma (Host)', seats: 1, isMe: false },
+            { name: 'Neha Kulkarni', seats: 1, isMe: false }
+          ],
+          createdByMe: false,
+          joinedByMe: false
+        },
+        {
+          id: 'trip_3',
+          from: 'BHEL Hostel',
+          to: 'Raja Bhoj Airport (BHO)',
+          date: TOMORROW,
+          time: '06:00',
+          capacity: 4,
+          vehicle: 'Cab',
+          seatsLeft: 3,
+          totalFare: 480,
+          posterName: 'Rohan Patel',
+          posterHostel: 'BHEL Hostel',
+          contact: '+91 94250 77812',
+          note: 'Early morning IndiGo flight; can pick up from MANIT Gate at 06:10',
+          passengers: [{ name: 'Rohan Patel (Host)', seats: 1, isMe: false }],
+          createdByMe: false,
+          joinedByMe: false
+        },
+        {
+          id: 'trip_4',
+          from: 'P&T Hostel',
+          to: 'ISBT Bhopal',
+          date: TOMORROW,
+          time: '08:30',
+          capacity: 3,
+          vehicle: 'Auto',
+          seatsLeft: 1,
+          totalFare: 140,
+          posterName: 'Sneha Gupta',
+          posterHostel: 'P&T Hostel',
+          contact: '+91 99812 45019',
+          note: 'Heading to Indore bus, sharp 08:30 departure',
+          passengers: [
+            { name: 'Sneha Gupta (Host)', seats: 1, isMe: false },
+            { name: 'Ishaan Tiwari', seats: 1, isMe: false }
+          ],
+          createdByMe: false,
+          joinedByMe: false
+        },
+        {
+          id: 'trip_5',
+          from: 'MPSTEP, MANIT',
+          to: 'Rani Kamalapati Station (RKMP)',
+          date: TOMORROW,
+          time: '14:00',
+          capacity: 2,
+          vehicle: 'Mini Pool',
+          seatsLeft: 1,
+          totalFare: 120,
+          posterName: 'Kabir Singh',
+          posterHostel: 'H4, MANIT',
+          contact: '+91 91090 66231',
+          note: 'Quick 2-seater split from MPSTEP gate',
+          passengers: [{ name: 'Kabir Singh (Host)', seats: 1, isMe: false }],
+          createdByMe: false,
+          joinedByMe: false
+        },
+        {
+          id: 'trip_6',
+          from: 'Raja Bhoj Airport (BHO)',
+          to: 'MANIT Main Gate',
+          date: DAY_AFTER,
+          time: '11:15',
+          capacity: 4,
+          vehicle: 'Cab',
+          seatsLeft: 2,
+          totalFare: 460,
+          posterName: 'Ananya Joshi',
+          posterHostel: 'H7, MANIT',
+          contact: '+91 98931 20498',
+          note: 'Arriving from Delhi flight, meeting outside arrivals gate',
+          passengers: [
+            { name: 'Ananya Joshi (Host)', seats: 1, isMe: false },
+            { name: 'Devansh Mishra', seats: 1, isMe: false }
+          ],
+          createdByMe: false,
+          joinedByMe: false
+        }
+      ];
+
+      // App State
+      let state = {
+        trips: [],
+        activeTab: 'all',
+        userName: 'Ritesh Shivhare',
+        userScholar: '26U010041',
+        userHostel: 'IIIT Bhopal',
+        filters: {
+          from: '',
+          to: '',
+          date: '',
+          exactTime: '',
+          timeSlot: 'all',
+          seatCapacity: 'all',
+          onlyOpen: true,
+          sortBy: 'soonest'
+        },
+        postCapacity: 3,
+        joiningTripId: null,
+        theme: {
+          id: 'lake-dusk',
+          header: '#131b3a',
+          primary: '#ea580c',
+          accent: '#fb923c',
+          dark: false
+        }
+      };
+
+      const THEME_PRESETS = [
+        { id: 'lake-dusk', name: 'Bhopal Lake Dusk', header: '#131b3a', primary: '#ea580c', accent: '#fb923c', dark: false },
+        { id: 'indigo-teal', name: 'Indigo & Teal', header: '#1e1b4b', primary: '#4f46e5', accent: '#2dd4bf', dark: false },
+        { id: 'midnight-dark', name: 'Midnight Campus', header: '#09090b', primary: '#06b6d4', accent: '#22d3ee', dark: true },
+        { id: 'swiss-transit', name: 'Minimal Swiss', header: '#111827', primary: '#dc2626', accent: '#f87171', dark: false },
+        { id: 'forest-sand', name: 'Forest & Sandstone', header: '#064e3b', primary: '#c2410c', accent: '#34d399', dark: false },
+        { id: 'glass-violet', name: 'Glassmorphic Violet', header: '#3b0764', primary: '#db2777', accent: '#f472b6', dark: false }
+      ];
+
+      // Persistence helpers
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.trips) && parsed.trips.length > 0) {
+              state.trips = parsed.trips;
+            } else {
+              state.trips = structuredClone(INITIAL_TRIPS);
+            }
+            if (parsed.userName) state.userName = parsed.userName;
+            if (parsed.userScholar) state.userScholar = parsed.userScholar;
+            if (parsed.userHostel) state.userHostel = parsed.userHostel;
+            if (parsed.theme && parsed.theme.header) state.theme = parsed.theme;
+          } else {
+            state.trips = structuredClone(INITIAL_TRIPS);
+          }
+        } catch (e) {
+          state.trips = structuredClone(INITIAL_TRIPS);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            trips: state.trips,
+            userName: state.userName,
+            userScholar: state.userScholar,
+            userHostel: state.userHostel,
+            theme: state.theme
+          }));
+        } catch (e) {
+          // Ignore storage quota / sandbox errors
+        }
+      }
+
+      // Utility helpers
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatDateLabel(dateStr) {
+        if (dateStr === TODAY) return 'Today (27 Nov)';
+        if (dateStr === TOMORROW) return 'Tomorrow (28 Nov)';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+
+      function formatTime12(time24) {
+        const [hStr, mStr] = time24.split(':');
+        let h = parseInt(hStr, 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${ampm}`;
+      }
+
+      function getTimeSlot(time24) {
+        const h = parseInt(time24.split(':')[0], 10);
+        if (h >= 5 && h < 12) return 'morning';
+        if (h >= 12 && h < 17) return 'afternoon';
+        if (h >= 17 && h < 21) return 'evening';
+        return 'night';
+      }
+
+      function suggestFare(from, to, capacity) {
+        const pair = (from + ' ' + to).toLowerCase();
+        const isCab = capacity === 4;
+        if (pair.includes('airport')) return isCab ? 480 : 350;
+        if (pair.includes('hirdaram') || pair.includes('bairagarh')) return isCab ? 340 : 240;
+        if (pair.includes('aiims') || pair.includes('piplani')) return isCab ? 260 : 180;
+        if (pair.includes('bhopal junction') || pair.includes('nadra')) return isCab ? 250 : 180;
+        if (pair.includes('isbt') || pair.includes('kolar')) return isCab ? 220 : 140;
+        if (pair.includes('kamalapati') || pair.includes('db city') || pair.includes('board office')) return isCab ? 180 : 130;
+        if (pair.includes('new market') || pair.includes('boat club')) return isCab ? 130 : 90;
+        return isCab ? 200 : 120;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      // Populate Select Dropdowns
+      function populateLocationSelects() {
+        const filterFrom = document.getElementById('filterFrom');
+        const filterTo = document.getElementById('filterTo');
+        const postFrom = document.getElementById('postFrom');
+        const postTo = document.getElementById('postTo');
+
+        const groups = ['Campus & Hostels', 'Bhopal Transit Hubs', 'Bhopal City Spots'];
+        const buildOptions = (includeAny, anyLabel) => {
+          let html = includeAny ? `<option value="">${anyLabel}</option>` : '';
+          groups.forEach(g => {
+            html += `<optgroup label="${g}">`;
+            LOCATIONS.filter(l => l.group === g).forEach(l => {
+              html += `<option value="${escapeHtml(l.name)}">${escapeHtml(l.name)}</option>`;
+            });
+            html += `</optgroup>`;
+          });
+          return html;
+        };
+
+        filterFrom.innerHTML = buildOptions(true, 'Any Pickup Point');
+        filterTo.innerHTML = buildOptions(true, 'Any Destination');
+        postFrom.innerHTML = buildOptions(false, '');
+        postTo.innerHTML = buildOptions(false, '');
+
+        postFrom.value = 'MANIT Main Gate';
+        postTo.value = 'Rani Kamalapati Station (RKMP)';
+      }
+
+      // Render Hubs Tab
+      function renderHubs() {
+        const hubsGrid = document.getElementById('hubsGrid');
+        hubsGrid.innerHTML = HUB_DATA.map(hub => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 text-indigo-800 mb-1">${escapeHtml(hub.tag)}</span>
+                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(hub.name)}</h3>
+                </div>
+                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg shrink-0">${escapeHtml(hub.distance)}</span>
+              </div>
+              <p class="text-xs text-slate-600">${escapeHtml(hub.note)}</p>
+              <div class="grid grid-cols-3 gap-2 pt-2">
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <div class="text-[10px] uppercase font-semibold text-slate-400">Travel Time</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">${escapeHtml(hub.duration)}</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <div class="text-[10px] uppercase font-semibold text-slate-400">Auto (3-Seat)</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">${escapeHtml(hub.autoFare)}</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <div class="text-[10px] uppercase font-semibold text-slate-400">Cab (4-Seat)</div>
+                  <div class="text-xs font-bold text-slate-800 mt-0.5">${escapeHtml(hub.cabFare)}</div>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-hub-dest="${escapeHtml(hub.name)}" class="hub-find-btn w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
+              Find Pools to ${escapeHtml(hub.name.split('(')[0].trim())}
+            </button>
+          </div>
+        `).join('');
+
+        const spotsList = document.getElementById('campusSpotsList');
+        spotsList.innerHTML = LOCATIONS.filter(l => l.group === 'Campus & Hostels').map(l => `
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-900 border border-indigo-800 text-xs font-medium text-indigo-100">${escapeHtml(l.name)}</span>
+        `).join('');
+
+        document.querySelectorAll('.hub-find-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.filters.from = '';
+            state.filters.to = btn.getAttribute('data-hub-dest');
+            document.getElementById('filterFrom').value = '';
+            document.getElementById('filterTo').value = state.filters.to;
+            switchTab('all');
+          });
+        });
+      }
+
+      // Filter & Sort Trips
+      function getVisibleTrips() {
+        let list = state.trips.slice();
+
+        if (state.activeTab === 'my') {
+          list = list.filter(t => t.createdByMe || t.joinedByMe);
+        }
+
+        const f = state.filters;
+        if (f.from) list = list.filter(t => t.from === f.from);
+        if (f.to) list = list.filter(t => t.to === f.to);
+        if (f.date) list = list.filter(t => t.date === f.date);
+        if (f.exactTime) {
+          const [th, tm] = f.exactTime.split(':').map(Number);
+          const targetMins = th * 60 + tm;
+          list = list.filter(t => {
+            const [ah, am] = t.time.split(':').map(Number);
+            const tripMins = ah * 60 + am;
+            return Math.abs(tripMins - targetMins) <= 30;
+          });
+        }
+        if (f.timeSlot !== 'all') list = list.filter(t => getTimeSlot(t.time) === f.timeSlot);
+        if (f.seatCapacity !== 'all') list = list.filter(t => t.capacity === Number(f.seatCapacity));
+        if (f.onlyOpen && state.activeTab === 'all') list = list.filter(t => t.seatsLeft > 0);
+
+        list.sort((a, b) => {
+          if (f.sortBy === 'cheapest') {
+            return (a.totalFare / a.capacity) - (b.totalFare / b.capacity);
+          }
+          if (f.sortBy === 'seats') {
+            return b.seatsLeft - a.seatsLeft;
+          }
+          return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
+        });
+
+        return list;
+      }
+
+      // Render Trip Cards
+      function renderTrips() {
+        document.getElementById('headerUserName').textContent = state.userName;
+        document.getElementById('bannerName').textContent = state.userName;
+        document.getElementById('bannerScholar').textContent = state.userScholar;
+        const myTripsCount = state.trips.filter(t => t.createdByMe || t.joinedByMe).length;
+        document.getElementById('badgeAllCount').textContent = state.trips.filter(t => t.seatsLeft > 0).length;
+        document.getElementById('badgeMyCount').textContent = myTripsCount;
+
+        const visible = getVisibleTrips();
+        const grid = document.getElementById('tripsGrid');
+        const empty = document.getElementById('emptyState');
+        const summary = document.getElementById('resultsSummary');
+
+        summary.textContent = state.activeTab === 'my'
+          ? `Your posted & joined trips (${visible.length})`
+          : `Showing ${visible.length} campus pool${visible.length === 1 ? '' : 's'}`;
+
+        if (visible.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = visible.map(trip => {
+          const perSeat = Math.round(trip.totalFare / trip.capacity);
+          const taken = trip.capacity - trip.seatsLeft;
+          const isFull = trip.seatsLeft <= 0;
+          const seatDots = Array.from({ length: trip.capacity }, (_, i) => {
+            const occupied = i < taken;
+            return `<span class="w-3.5 h-3.5 rounded-full inline-block ${occupied ? 'bg-slate-800' : 'bg-emerald-400 ring-2 ring-emerald-100'}" title="${occupied ? 'Booked' : 'Open seat'}"></span>`;
+          }).join('');
+
+          const vehicleBadgeColor = trip.capacity === 4
+            ? 'bg-sky-50 text-sky-700 border-sky-200'
+            : trip.capacity === 3
+              ? 'bg-teal-50 text-teal-800 border-teal-200'
+              : 'bg-violet-50 text-violet-700 border-violet-200';
+
+          let actionHtml = '';
+          if (trip.createdByMe) {
+            actionHtml = `
+              <button type="button" data-action="delete" data-id="${trip.id}" class="trip-action-btn px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                Cancel Trip
+              </button>`;
+          } else if (trip.joinedByMe) {
+            actionHtml = `
+              <button type="button" data-action="leave" data-id="${trip.id}" class="trip-action-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-bold transition cursor-pointer">
+                Leave Pool
+              </button>`;
+          } else if (isFull) {
+            actionHtml = `<span class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-400 text-xs font-bold">Pool Full</span>`;
+          } else {
+            actionHtml = `
+              <button type="button" data-action="join" data-id="${trip.id}" class="trip-action-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                Join Pool
+              </button>`;
+          }
+
+          const ridersText = trip.passengers.map(p => `${p.name}${p.seats > 1 ? ` (×${p.seats})` : ''}`).join(', ');
+
+          return `
+            <article class="bg-white rounded-2xl border ${trip.joinedByMe || trip.createdByMe ? 'border-indigo-300 ring-1 ring-indigo-200' : 'border-slate-200'} shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+              <div class="space-y-3">
+                <!-- Top meta row -->
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i>
+                      ${escapeHtml(formatDateLabel(trip.date))} · ${escapeHtml(formatTime12(trip.time))}
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border ${vehicleBadgeColor}">
+                      ${trip.capacity} Seats (${escapeHtml(trip.vehicle)})
+                    </span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-base font-extrabold text-emerald-700">₹${perSeat}<span class="text-[11px] font-medium text-slate-500">/seat</span></div>
+                    <div class="text-[10px] text-slate-400">Total ₹${trip.totalFare}</div>
+                  </div>
+                </div>
+
+                <!-- Route -->
+                <div class="flex items-start gap-2.5 bg-slate-50 rounded-xl p-3 border border-slate-100">
+                  <div class="flex flex-col items-center pt-1 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="w-0.5 h-5 bg-slate-300 my-0.5"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                  </div>
+                  <div class="min-w-0 space-y-2 text-sm">
+                    <div class="font-bold text-slate-900 truncate" title="${escapeHtml(trip.from)}">${escapeHtml(trip.from)}</div>
+                    <div class="font-bold text-slate-900 truncate" title="${escapeHtml(trip.to)}">${escapeHtml(trip.to)}</div>
+                  </div>
+                </div>
+
+                <!-- Seats & Note -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1">${seatDots}</div>
+                    <span class="font-semibold ${isFull ? 'text-rose-600' : 'text-emerald-700'}">
+                      ${isFull ? '0 seats left' : `${trip.seatsLeft} of ${trip.capacity} seats open`}
+                    </span>
+                  </div>
+                  ${trip.joinedByMe ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[11px]">Joined</span>' : ''}
+                  ${trip.createdByMe ? '<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-[11px]">Posted by you</span>' : ''}
+                </div>
+
+                ${trip.note ? `<p class="text-xs text-slate-600 bg-slate-50/70 rounded-lg px-2.5 py-1.5 border border-slate-100">“${escapeHtml(trip.note)}”</p>` : ''}
+              </div>
+
+              <!-- Footer: Poster & Action -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(trip.posterName)} · <span class="font-medium text-slate-500">${escapeHtml(trip.posterHostel)}</span></div>
+                  <div class="text-[11px] text-slate-500 truncate" title="${escapeHtml(ridersText)}">Riders: ${escapeHtml(ridersText)}</div>
+                  <div class="text-[11px] text-slate-400 font-medium">${escapeHtml(trip.contact)}</div>
+                </div>
+                <div class="shrink-0">${actionHtml}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        if (window.lucide) lucide.createIcons();
+
+        document.querySelectorAll('.trip-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (action === 'join') openJoinModal(id);
+            else if (action === 'leave') leaveTrip(id);
+            else if (action === 'delete') deleteTrip(id);
+          });
+        });
+      }
+
+      // Tab Switching
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === tab;
+          btn.classList.toggle('border-teal-400', active);
+          btn.classList.toggle('text-teal-300', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+
+        const viewPools = document.getElementById('viewPools');
+        const viewHubs = document.getElementById('viewHubs');
+        const filterPanel = document.getElementById('filterPanel');
+
+        if (tab === 'hubs') {
+          viewPools.classList.add('hidden');
+          viewHubs.classList.remove('hidden');
+        } else {
+          viewHubs.classList.add('hidden');
+          viewPools.classList.remove('hidden');
+          filterPanel.classList.toggle('hidden', tab === 'my');
+          renderTrips();
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // Post Trip Modal Logic
+      function updatePostSeatUI() {
+        const cap = state.postCapacity;
+        document.querySelectorAll('.cap-btn').forEach(btn => {
+          const btnCap = Number(btn.getAttribute('data-cap'));
+          const selected = btnCap === cap;
+          btn.classList.toggle('border-indigo-500', selected);
+          btn.classList.toggle('bg-indigo-50', selected);
+          btn.classList.toggle('text-slate-950', selected);
+          btn.classList.toggle('border-slate-200', !selected);
+          btn.classList.toggle('bg-white', !selected);
+        });
+
+        const seatsSelect = document.getElementById('postSeatsOpen');
+        const prev = Number(seatsSelect.value) || (cap - 1);
+        let opts = '';
+        for (let i = 1; i <= cap; i++) {
+          opts += `<option value="${i}">${i} seat${i > 1 ? 's' : ''} open${i === cap - 1 ? ' (1 taken by you)' : ''}</option>`;
+        }
+        seatsSelect.innerHTML = opts;
+        seatsSelect.value = String(Math.min(prev, cap));
+
+        const fromVal = document.getElementById('postFrom').value;
+        const toVal = document.getElementById('postTo').value;
+        document.getElementById('postFare').value = suggestFare(fromVal, toVal, cap);
+        updateSplitPreview();
+      }
+
+      function updateSplitPreview() {
+        const fare = Number(document.getElementById('postFare').value) || 0;
+        const split = Math.round(fare / state.postCapacity);
+        document.getElementById('postSplitPreview').textContent = `~₹${split} / student (÷${state.postCapacity})`;
+      }
+
+      function openPostModal() {
+        document.getElementById('postError').classList.add('hidden');
+        document.getElementById('postDate').value = TODAY;
+        document.getElementById('postTime').value = '19:00';
+        document.getElementById('postName').value = state.userName;
+        if (state.filters.from) document.getElementById('postFrom').value = state.filters.from;
+        if (state.filters.to) document.getElementById('postTo').value = state.filters.to;
+        updatePostSeatUI();
+        const modal = document.getElementById('modalPost');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closePostModal() {
+        const modal = document.getElementById('modalPost');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // Join Modal Logic
+      function openJoinModal(tripId) {
+        const trip = state.trips.find(t => t.id === tripId);
+        if (!trip || trip.seatsLeft <= 0) return;
+        state.joiningTripId = tripId;
+
+        document.getElementById('joinTripSummary').innerHTML = `
+          <div class="font-bold text-slate-900">${escapeHtml(trip.from)} → ${escapeHtml(trip.to)}</div>
+          <div>${escapeHtml(formatDateLabel(trip.date))} at ${escapeHtml(formatTime12(trip.time))} · ${trip.capacity} Seats (${escapeHtml(trip.vehicle)})</div>
+          <div class="font-semibold text-emerald-700">Est. ₹${Math.round(trip.totalFare / trip.capacity)} per seat · ${trip.seatsLeft} open</div>
+        `;
+
+        document.getElementById('joinName').value = `${state.userName} (${state.userHostel})`;
+        document.getElementById('joinNote').value = '';
+
+        const joinSeats = document.getElementById('joinSeats');
+        let opts = '';
+        for (let i = 1; i <= Math.min(trip.seatsLeft, 3); i++) {
+          opts += `<option value="${i}">${i} seat${i > 1 ? 's' : ''}</option>`;
+        }
+        joinSeats.innerHTML = opts;
+
+        const modal = document.getElementById('modalJoin');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeJoinModal() {
+        const modal = document.getElementById('modalJoin');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        state.joiningTripId = null;
+      }
+
+      function leaveTrip(tripId) {
+        const trip = state.trips.find(t => t.id === tripId);
+        if (!trip || !trip.joinedByMe) return;
+        const myEntries = trip.passengers.filter(p => p.isMe);
+        const restored = myEntries.reduce((sum, p) => sum + p.seats, 0) || 1;
+        trip.passengers = trip.passengers.filter(p => !p.isMe);
+        trip.seatsLeft = Math.min(trip.capacity, trip.seatsLeft + restored);
+        trip.joinedByMe = false;
+        saveState();
+        renderTrips();
+        showToast('You left the pool and your seat is open again.');
+      }
+
+      function deleteTrip(tripId) {
+        state.trips = state.trips.filter(t => t.id !== tripId);
+        saveState();
+        renderTrips();
+        showToast('Trip cancelled and removed.');
+      }
+
+      // Wire Up Event Listeners
+      function bindEvents() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        document.getElementById('filterFrom').addEventListener('change', e => {
+          state.filters.from = e.target.value;
+          renderTrips();
+        });
+        document.getElementById('filterTo').addEventListener('change', e => {
+          state.filters.to = e.target.value;
+          renderTrips();
+        });
+        document.getElementById('filterDate').addEventListener('change', e => {
+          state.filters.date = e.target.value;
+          renderTrips();
+        });
+        document.getElementById('filterExactTime').addEventListener('input', e => {
+          state.filters.exactTime = e.target.value;
+          renderTrips();
+        });
+        document.getElementById('filterTimeSlot').addEventListener('change', e => {
+          state.filters.timeSlot = e.target.value;
+          renderTrips();
+        });
+        document.getElementById('filterOnlyOpen').addEventListener('change', e => {
+          state.filters.onlyOpen = e.target.checked;
+          renderTrips();
+        });
+        document.getElementById('sortBy').addEventListener('change', e => {
+          state.filters.sortBy = e.target.value;
+          renderTrips();
+        });
+
+        document.getElementById('btnSwapFilter').addEventListener('click', () => {
+          const tmp = state.filters.from;
+          state.filters.from = state.filters.to;
+          state.filters.to = tmp;
+          document.getElementById('filterFrom').value = state.filters.from;
+          document.getElementById('filterTo').value = state.filters.to;
+          renderTrips();
+        });
+
+        document.querySelectorAll('.preset-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.filters.from = chip.getAttribute('data-preset-from');
+            state.filters.to = chip.getAttribute('data-preset-to');
+            document.getElementById('filterFrom').value = state.filters.from;
+            document.getElementById('filterTo').value = state.filters.to;
+            renderTrips();
+          });
+        });
+
+        document.querySelectorAll('.seat-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.filters.seatCapacity = btn.getAttribute('data-seat-filter');
+            document.querySelectorAll('.seat-filter-btn').forEach(b => {
+              const active = b === btn;
+              b.classList.toggle('bg-white', active);
+              b.classList.toggle('text-slate-900', active);
+              b.classList.toggle('shadow-sm', active);
+              b.classList.toggle('text-slate-600', !active);
+            });
+            renderTrips();
+          });
+        });
+
+        document.getElementById('btnClearFilters').addEventListener('click', () => {
+          state.filters = {
+            from: '',
+            to: '',
+            date: '',
+            exactTime: '',
+            timeSlot: 'all',
+            seatCapacity: 'all',
+            onlyOpen: true,
+            sortBy: 'soonest'
+          };
+          document.getElementById('filterFrom').value = '';
+          document.getElementById('filterTo').value = '';
+          document.getElementById('filterDate').value = '';
+          document.getElementById('filterExactTime').value = '';
+          document.getElementById('filterTimeSlot').value = 'all';
+          document.getElementById('filterOnlyOpen').checked = true;
+          document.getElementById('sortBy').value = 'soonest';
+          document.querySelectorAll('.seat-filter-btn').forEach(b => {
+            const active = b.getAttribute('data-seat-filter') === 'all';
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-slate-900', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-slate-600', !active);
+          });
+          renderTrips();
+        });
+
+        // Post modal
+        document.getElementById('btnOpenPost').addEventListener('click', openPostModal);
+        document.getElementById('btnEmptyPost').addEventListener('click', openPostModal);
+        document.getElementById('btnClosePost').addEventListener('click', closePostModal);
+        document.getElementById('btnCancelPost').addEventListener('click', closePostModal);
+
+        document.querySelectorAll('.cap-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.postCapacity = Number(btn.getAttribute('data-cap'));
+            updatePostSeatUI();
+          });
+        });
+        document.getElementById('postFrom').addEventListener('change', () => updatePostSeatUI());
+        document.getElementById('postTo').addEventListener('change', () => updatePostSeatUI());
+        document.getElementById('postFare').addEventListener('input', updateSplitPreview);
+
+        document.getElementById('formPostTrip').addEventListener('submit', e => {
+          e.preventDefault();
+          const errEl = document.getElementById('postError');
+          const from = document.getElementById('postFrom').value;
+          const to = document.getElementById('postTo').value;
+          if (from === to) {
+            errEl.textContent = 'Pickup and destination cannot be the same place.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const cap = state.postCapacity;
+          const seatsOpen = Number(document.getElementById('postSeatsOpen').value);
+          const vehicle = cap === 4 ? 'Cab' : cap === 3 ? 'Auto' : 'Mini Pool';
+          const posterName = document.getElementById('postName').value.trim();
+
+          const newTrip = {
+            id: 'trip_' + Date.now(),
+            from,
+            to,
+            date: document.getElementById('postDate').value,
+            time: document.getElementById('postTime').value,
+            capacity: cap,
+            vehicle,
+            seatsLeft: seatsOpen,
+            totalFare: Number(document.getElementById('postFare').value),
+            posterName,
+            posterHostel: state.userHostel,
+            contact: document.getElementById('postContact').value.trim(),
+            note: document.getElementById('postNote').value.trim(),
+            passengers: [{ name: `${posterName} (Host)`, seats: Math.max(1, cap - seatsOpen), isMe: true }],
+            createdByMe: true,
+            joinedByMe: false
+          };
+
+          state.trips.unshift(newTrip);
+          saveState();
+          closePostModal();
+          switchTab('all');
+          showToast('Trip posted! Campus students can now join your pool.');
+        });
+
+        // Join modal
+        document.getElementById('btnCloseJoin').addEventListener('click', closeJoinModal);
+        document.getElementById('btnCancelJoin').addEventListener('click', closeJoinModal);
+        document.getElementById('formJoinTrip').addEventListener('submit', e => {
+          e.preventDefault();
+          const trip = state.trips.find(t => t.id === state.joiningTripId);
+          if (!trip) return;
+          const seatsNeeded = Number(document.getElementById('joinSeats').value);
+          const riderName = document.getElementById('joinName').value.trim();
+          const note = document.getElementById('joinNote').value.trim();
+
+          if (seatsNeeded > trip.seatsLeft) return;
+          trip.seatsLeft -= seatsNeeded;
+          trip.passengers.push({
+            name: note ? `${riderName} (${note})` : riderName,
+            seats: seatsNeeded,
+            isMe: true
+          });
+          trip.joinedByMe = true;
+          saveState();
+          closeJoinModal();
+          renderTrips();
+          showToast(`Seat${seatsNeeded > 1 ? 's' : ''} confirmed! Check My Trips anytime.`);
+        });
+
+        // Profile modal
+        function openProfileModal() {
+          document.getElementById('profileName').value = state.userName;
+          document.getElementById('profileScholar').value = state.userScholar === 'Enter Scholar Number' ? '' : state.userScholar;
+          document.getElementById('profileHostel').value = state.userHostel;
+          const modal = document.getElementById('modalProfile');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        document.getElementById('btnProfile').addEventListener('click', openProfileModal);
+        document.getElementById('btnEditBannerProfile').addEventListener('click', openProfileModal);
+        document.getElementById('btnCloseProfile').addEventListener('click', () => {
+          const modal = document.getElementById('modalProfile');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        document.getElementById('formProfile').addEventListener('submit', e => {
+          e.preventDefault();
+          state.userName = document.getElementById('profileName').value.trim() || 'Ritesh Shivhare';
+          state.userScholar = document.getElementById('profileScholar').value.trim() || '26U010041';
+          state.userHostel = document.getElementById('profileHostel').value.trim() || 'IIIT Bhopal';
+          saveState();
+          const modal = document.getElementById('modalProfile');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          renderTrips();
+          showToast('Profile updated.');
+        });
+
+        // Theme Customizer
+        function applyTheme() {
+          const t = state.theme;
+          const styleEl = document.getElementById('dynamicThemeStyles');
+          const isBhopalDusk = t.id === 'lake-dusk';
+          const headerBg = isBhopalDusk
+            ? `linear-gradient(135deg, #0b132b 0%, ${t.header} 55%, #3b264d 100%)`
+            : t.header;
+          const duskCss = (!t.dark && isBhopalDusk) ? `
+            body {
+              background: radial-gradient(circle at 85% 0%, #ffedd5 0%, #faf6f2 38%, #f8fafc 100%) !important;
+            }
+            #filterPanel, article, #hubsGrid > div {
+              border-color: #f1e4d8 !important;
+              box-shadow: 0 4px 20px -4px rgba(19, 27, 58, 0.06) !important;
+            }
+            .preset-chip:hover {
+              background-color: #ffedd5 !important;
+              border-color: #fdba74 !important;
+              color: #9a3412 !important;
+            }
+            #btnLocateFilter, #btnLocatePost { color: #c2410c !important; }
+            #btnLocateFilter:hover, #btnLocatePost:hover { color: #9a3412 !important; }
+            .text-indigo-700 { color: #c2410c !important; }
+            #btnOpenPost, #btnEmptyPost {
+              background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%) !important;
+              color: #ffffff !important;
+              box-shadow: 0 4px 14px -2px rgba(234, 88, 12, 0.4) !important;
+            }
+            header .w-9.h-9 {
+              background: linear-gradient(135deg, #fb923c 0%, #f97316 100%) !important;
+              color: #ffffff !important;
+            }
+          ` : '';
+
+          const darkCss = t.dark ? `
+            body { background-color: #09090b !important; color: #f4f4f5 !important; }
+            #filterPanel, #emptyState, article, #hubsGrid > div { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5 !important; }
+            #filterPanel h1, article .text-slate-900, #hubsGrid h3, #resultsSummary { color: #f4f4f5 !important; }
+            #filterPanel select, #filterPanel input, article .bg-slate-50, #hubsGrid .bg-slate-50 { background-color: #27272a !important; border-color: #3f3f46 !important; color: #f4f4f5 !important; }
+            .preset-chip { background-color: #27272a !important; border-color: #3f3f46 !important; color: #e4e4e7 !important; }
+            .text-slate-500, .text-slate-600, .text-slate-400 { color: #a1a1aa !important; }
+          ` : '';
+
+          styleEl.textContent = `
+            header, .bg-indigo-950 { background: ${headerBg} !important; border-color: rgba(255,255,255,0.12) !important; }
+            #btnOpenPost, #btnEmptyPost { background-color: ${t.accent} !important; color: #09090b !important; }
+            #btnProfile, #btnTheme { background-color: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.18) !important; color: #ffffff !important; }
+            .tab-btn.border-teal-400 { border-color: ${t.accent} !important; color: ${t.accent} !important; }
+            .trip-action-btn[data-action="join"], .hub-find-btn, #btnDoneTheme, #formJoinTrip button[type="submit"] {
+              background-color: ${t.primary} !important; color: #ffffff !important;
+            }
+            ${duskCss}
+            ${darkCss}
+          `;
+
+          document.getElementById('customHeaderColor').value = t.header;
+          document.getElementById('customPrimaryColor').value = t.primary;
+          document.getElementById('customAccentColor').value = t.accent;
+          document.getElementById('customDarkMode').checked = Boolean(t.dark);
+
+          const presetsGrid = document.getElementById('themePresetsGrid');
+          presetsGrid.innerHTML = THEME_PRESETS.map(p => {
+            const active = state.theme.id === p.id;
+            return `
+              <button type="button" data-preset-id="${p.id}" class="theme-preset-btn flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${active ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-300' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex -space-x-1 shrink-0">
+                  <span class="w-4 h-4 rounded-full border border-white" style="background:${p.header}"></span>
+                  <span class="w-4 h-4 rounded-full border border-white" style="background:${p.primary}"></span>
+                  <span class="w-4 h-4 rounded-full border border-white" style="background:${p.accent}"></span>
+                </div>
+                <span class="text-xs font-bold text-slate-800 truncate">${p.name}</span>
+              </button>
+            `;
+          }).join('');
+
+          document.querySelectorAll('.theme-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const p = THEME_PRESETS.find(x => x.id === btn.getAttribute('data-preset-id'));
+              if (!p) return;
+              state.theme = { ...p };
+              saveState();
+              applyTheme();
+            });
+          });
+        }
+
+        window.__applyTheme = applyTheme;
+
+        document.getElementById('btnTheme').addEventListener('click', () => {
+          applyTheme();
+          const modal = document.getElementById('modalTheme');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+        document.getElementById('btnCloseTheme').addEventListener('click', () => {
+          const modal = document.getElementById('modalTheme');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        document.getElementById('btnDoneTheme').addEventListener('click', () => {
+          const modal = document.getElementById('modalTheme');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          showToast('Theme saved!');
+        });
+        document.getElementById('btnResetTheme').addEventListener('click', () => {
+          state.theme = { ...THEME_PRESETS[0] };
+          saveState();
+          applyTheme();
+        });
+
+        ['customHeaderColor', 'customPrimaryColor', 'customAccentColor', 'customDarkMode'].forEach(id => {
+          document.getElementById(id).addEventListener('input', () => {
+            state.theme = {
+              id: 'custom',
+              header: document.getElementById('customHeaderColor').value,
+              primary: document.getElementById('customPrimaryColor').value,
+              accent: document.getElementById('customAccentColor').value,
+              dark: document.getElementById('customDarkMode').checked
+            };
+            saveState();
+            applyTheme();
+          });
+        });
+
+        // Current Location (GPS -> Nearest Bhopal/MANIT Spot)
+        function haversineKm(lat1, lon1, lat2, lon2) {
+          const R = 6371;
+          const dLat = (lat2 - lat1) * Math.PI / 180;
+          const dLon = (lon2 - lon1) * Math.PI / 180;
+          const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) ** 2;
+          return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function applyPickedLocation(targetSelectId, isFilter, locName) {
+          const selectEl = document.getElementById(targetSelectId);
+          selectEl.value = locName;
+          if (isFilter) {
+            state.filters.from = locName;
+            renderTrips();
+          } else {
+            updatePostSeatUI();
+          }
+        }
+
+        function openLocateFallbackModal(targetSelectId, isFilter, hintText) {
+          const grid = document.getElementById('locateQuickGrid');
+          document.getElementById('locateModalHint').textContent = hintText;
+          const quickSpots = LOCATIONS.slice(0, 12);
+          grid.innerHTML = quickSpots.map(loc => `
+            <button type="button" data-loc="${escapeHtml(loc.name)}" class="quick-loc-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-xs font-semibold text-slate-800 transition cursor-pointer">
+              ${escapeHtml(loc.name)}
+            </button>
+          `).join('');
+
+          document.querySelectorAll('.quick-loc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const chosen = btn.getAttribute('data-loc');
+              applyPickedLocation(targetSelectId, isFilter, chosen);
+              const modal = document.getElementById('modalLocate');
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+              showToast(`Pickup set to ${chosen}`);
+            });
+          });
+
+          const modal = document.getElementById('modalLocate');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+
+        document.getElementById('btnCloseLocate').addEventListener('click', () => {
+          const modal = document.getElementById('modalLocate');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+
+        function detectCurrentLocation(targetSelectId, isFilter) {
+          if (!navigator.geolocation) {
+            applyPickedLocation(targetSelectId, isFilter, 'MANIT Main Gate');
+            showToast('Current location set: MANIT Main Gate');
+            return;
+          }
+
+          showToast('Detecting your current location...');
+
+          const onSuccess = (pos) => {
+            const { latitude, longitude } = pos.coords;
+            let nearest = LOCATIONS[0];
+            let minDist = Infinity;
+            LOCATIONS.forEach(loc => {
+              const d = haversineKm(latitude, longitude, loc.lat, loc.lng);
+              if (d < minDist) {
+                minDist = d;
+                nearest = loc;
+              }
+            });
+
+            if (minDist > 40) {
+              applyPickedLocation(targetSelectId, isFilter, 'MANIT Main Gate');
+              showToast('Current location set: MANIT Main Gate (Bhopal)');
+            } else {
+              applyPickedLocation(targetSelectId, isFilter, nearest.name);
+              showToast(`Nearest pickup: ${nearest.name} (~${minDist.toFixed(1)} km)`);
+            }
+          };
+
+          const onError = () => {
+            applyPickedLocation(targetSelectId, isFilter, 'MANIT Main Gate');
+            showToast('Current location set: MANIT Main Gate');
+          };
+
+          navigator.geolocation.getCurrentPosition(
+            onSuccess,
+            (err) => {
+              if (err && err.code === 1) {
+                onError(err);
+              } else {
+                navigator.geolocation.getCurrentPosition(
+                  onSuccess,
+                  onError,
+                  { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
+                );
+              }
+            },
+            { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+          );
+        }
+
+        document.getElementById('btnLocateFilter').addEventListener('click', () => {
+          detectCurrentLocation('filterFrom', true);
+        });
+        document.getElementById('btnLocatePost').addEventListener('click', () => {
+          detectCurrentLocation('postFrom', false);
+        });
+
+        // Reset Demo
+        document.getElementById('btnResetDemo').addEventListener('click', () => {
+          state.trips = structuredClone(INITIAL_TRIPS);
+          saveState();
+          renderTrips();
+          showToast('Demo trips restored.');
+        });
+      }
+
+      // Init
+      loadState();
+      populateLocationSelects();
+      renderHubs();
+      bindEvents();
+      if (window.__applyTheme) window.__applyTheme();
+      renderTrips();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
