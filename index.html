@@ -150,7 +150,7 @@
           <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="Bhopal Junction (BPL)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → Bhopal Jn</button>
           <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="Raja Bhoj Airport (BHO)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → Airport</button>
           <button type="button" data-preset-from="MANIT Main Gate" data-preset-to="ISBT Bhopal" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">MANIT → ISBT</button>
-          <button type="button" data-preset-from="BHEL Hostel" data-preset-to="Rani Kamalapati Station (RKMP)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">BHEL Hostel → RKMP</button>
+          <button type="button" data-preset-from="BHEL Hostel H1" data-preset-to="Rani Kamalapati Station (RKMP)" class="preset-chip shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">BHEL H1 → RKMP</button>
         </div>
 
         <!-- Secondary Filters: Seat Capacity (2, 3, 4), Time Slot, Open Only, Sort -->
@@ -347,7 +347,7 @@
 
         <div>
           <label for="joinName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
-          <input id="joinName" type="text" required placeholder="e.g., Riya Verma (H7)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="joinName" type="text" required placeholder="e.g., Riya Verma (BHEL H3)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
@@ -388,7 +388,7 @@
         </div>
         <div>
           <label for="profileHostel" class="block text-xs font-semibold text-slate-700 mb-1">Hostel / Block</label>
-          <input id="profileHostel" type="text" placeholder="e.g., Hostel 6 / P&T Hostel" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="profileHostel" type="text" placeholder="e.g., BHEL Hostel H1 / P&T Hostel" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div class="flex justify-end gap-2">
           <button type="submit" class="px-4 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-indigo-950 text-sm font-bold">Save</button>
@@ -445,27 +445,6 @@
     </div>
   </div>
 
-  <!-- QUICK LOCATION PICKER MODAL (Fallback when GPS is blocked/unavailable) -->
-  <div id="modalLocate" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="locate-fixed" class="w-5 h-5 text-teal-400"></i>
-          <h2 class="font-bold text-base">Select Your Current Spot</h2>
-        </div>
-        <button id="btnCloseLocate" type="button" class="text-slate-400 hover:text-white p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-5 space-y-3">
-        <p id="locateModalHint" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
-          Browser GPS is blocked here (or disabled in site permissions). Tap your current location below—automatic GPS detection works on your live HTTPS link when location permission is allowed.
-        </p>
-        <div id="locateQuickGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-indigo-950 text-white px-4 py-3 rounded-xl shadow-lg border border-indigo-800 text-xs sm:text-sm font-medium">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
@@ -474,7 +453,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'iiit_ridepool_v3';
+      const STORAGE_KEY = 'iiit_ridepool_v4';
       const TODAY = '2026-11-27';
       const TOMORROW = '2026-11-28';
       const DAY_AFTER = '2026-11-29';
@@ -483,8 +462,10 @@
         { name: 'MANIT Main Gate', group: 'Campus & Hostels', lat: 23.2145, lng: 77.4077 },
         { name: 'NTB (New Teaching Block), MANIT', group: 'Campus & Hostels', lat: 23.2128, lng: 77.4088 },
         { name: 'MPSTEP, MANIT', group: 'Campus & Hostels', lat: 23.2152, lng: 77.4060 },
-        { name: 'MANIT Hostel Area (H1-H10)', group: 'Campus & Hostels', lat: 23.2105, lng: 77.4055 },
-        { name: 'BHEL Hostel', group: 'Campus & Hostels', lat: 23.2310, lng: 77.4520 },
+        { name: 'BHEL Hostel H1', group: 'Campus & Hostels', lat: 23.2310, lng: 77.4520 },
+        { name: 'BHEL Hostel H3', group: 'Campus & Hostels', lat: 23.2314, lng: 77.4524 },
+        { name: 'BHEL Hostel H4', group: 'Campus & Hostels', lat: 23.2318, lng: 77.4528 },
+        { name: 'BHEL Hostel H5', group: 'Campus & Hostels', lat: 23.2322, lng: 77.4532 },
         { name: 'P&T Hostel', group: 'Campus & Hostels', lat: 23.2245, lng: 77.4040 },
         { name: 'Rani Kamalapati Station (RKMP)', group: 'Bhopal Transit Hubs', lat: 23.2216, lng: 77.4401 },
         { name: 'Bhopal Junction (BPL)', group: 'Bhopal Transit Hubs', lat: 23.2664, lng: 77.4138 },
@@ -552,7 +533,7 @@
           seatsLeft: 2,
           totalFare: 130,
           posterName: 'Aarav Sharma',
-          posterHostel: 'H6, MANIT',
+          posterHostel: 'BHEL Hostel H1',
           contact: '+91 98260 11204',
           note: 'Catching 19:25 Shatabdi; 1 backpack only',
           passengers: [{ name: 'Aarav Sharma (Host)', seats: 1, isMe: false }],
@@ -570,7 +551,7 @@
           seatsLeft: 2,
           totalFare: 240,
           posterName: 'Priya Verma',
-          posterHostel: 'H7, MANIT',
+          posterHostel: 'BHEL Hostel H3',
           contact: '+91 97550 34891',
           note: 'Leaving right after evening lab, 2 trolley bags max',
           passengers: [
@@ -582,7 +563,7 @@
         },
         {
           id: 'trip_3',
-          from: 'BHEL Hostel',
+          from: 'BHEL Hostel H4',
           to: 'Raja Bhoj Airport (BHO)',
           date: TOMORROW,
           time: '06:00',
@@ -591,7 +572,7 @@
           seatsLeft: 3,
           totalFare: 480,
           posterName: 'Rohan Patel',
-          posterHostel: 'BHEL Hostel',
+          posterHostel: 'BHEL Hostel H4',
           contact: '+91 94250 77812',
           note: 'Early morning IndiGo flight; can pick up from MANIT Gate at 06:10',
           passengers: [{ name: 'Rohan Patel (Host)', seats: 1, isMe: false }],
@@ -630,7 +611,7 @@
           seatsLeft: 1,
           totalFare: 120,
           posterName: 'Kabir Singh',
-          posterHostel: 'H4, MANIT',
+          posterHostel: 'BHEL Hostel H5',
           contact: '+91 91090 66231',
           note: 'Quick 2-seater split from MPSTEP gate',
           passengers: [{ name: 'Kabir Singh (Host)', seats: 1, isMe: false }],
@@ -648,7 +629,7 @@
           seatsLeft: 2,
           totalFare: 460,
           posterName: 'Ananya Joshi',
-          posterHostel: 'H7, MANIT',
+          posterHostel: 'BHEL Hostel H3',
           contact: '+91 98931 20498',
           note: 'Arriving from Delhi flight, meeting outside arrivals gate',
           passengers: [
@@ -1531,54 +1512,44 @@
           selectEl.value = locName;
           if (isFilter) {
             state.filters.from = locName;
+            if (state.filters.to === locName) {
+              state.filters.to = '';
+              document.getElementById('filterTo').value = '';
+            }
             renderTrips();
           } else {
+            const postTo = document.getElementById('postTo');
+            if (postTo.value === locName) {
+              postTo.value = locName === 'Rani Kamalapati Station (RKMP)' ? 'MANIT Main Gate' : 'Rani Kamalapati Station (RKMP)';
+            }
             updatePostSeatUI();
           }
         }
 
-        function openLocateFallbackModal(targetSelectId, isFilter, hintText) {
-          const grid = document.getElementById('locateQuickGrid');
-          document.getElementById('locateModalHint').textContent = hintText;
-          const quickSpots = LOCATIONS.slice(0, 12);
-          grid.innerHTML = quickSpots.map(loc => `
-            <button type="button" data-loc="${escapeHtml(loc.name)}" class="quick-loc-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-xs font-semibold text-slate-800 transition cursor-pointer">
-              ${escapeHtml(loc.name)}
-            </button>
-          `).join('');
+        function detectCurrentLocation(targetSelectId, isFilter, triggerBtnId) {
+          const btn = document.getElementById(triggerBtnId);
+          const originalHtml = btn ? btn.innerHTML : '';
+          const restoreBtn = () => {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = originalHtml;
+              if (window.lucide) lucide.createIcons();
+            }
+          };
 
-          document.querySelectorAll('.quick-loc-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const chosen = btn.getAttribute('data-loc');
-              applyPickedLocation(targetSelectId, isFilter, chosen);
-              const modal = document.getElementById('modalLocate');
-              modal.classList.add('hidden');
-              modal.classList.remove('flex');
-              showToast(`Pickup set to ${chosen}`);
-            });
-          });
-
-          const modal = document.getElementById('modalLocate');
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        }
-
-        document.getElementById('btnCloseLocate').addEventListener('click', () => {
-          const modal = document.getElementById('modalLocate');
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        });
-
-        function detectCurrentLocation(targetSelectId, isFilter) {
           if (!navigator.geolocation) {
             applyPickedLocation(targetSelectId, isFilter, 'MANIT Main Gate');
             showToast('Current location set: MANIT Main Gate');
             return;
           }
 
-          showToast('Detecting your current location...');
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Locating...';
+          }
 
           const onSuccess = (pos) => {
+            restoreBtn();
             const { latitude, longitude } = pos.coords;
             let nearest = LOCATIONS[0];
             let minDist = Infinity;
@@ -1600,32 +1571,23 @@
           };
 
           const onError = () => {
+            restoreBtn();
             applyPickedLocation(targetSelectId, isFilter, 'MANIT Main Gate');
             showToast('Current location set: MANIT Main Gate');
           };
 
           navigator.geolocation.getCurrentPosition(
             onSuccess,
-            (err) => {
-              if (err && err.code === 1) {
-                onError(err);
-              } else {
-                navigator.geolocation.getCurrentPosition(
-                  onSuccess,
-                  onError,
-                  { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
-                );
-              }
-            },
-            { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+            onError,
+            { enableHighAccuracy: false, timeout: 3500, maximumAge: 600000 }
           );
         }
 
         document.getElementById('btnLocateFilter').addEventListener('click', () => {
-          detectCurrentLocation('filterFrom', true);
+          detectCurrentLocation('filterFrom', true, 'btnLocateFilter');
         });
         document.getElementById('btnLocatePost').addEventListener('click', () => {
-          detectCurrentLocation('postFrom', false);
+          detectCurrentLocation('postFrom', false, 'btnLocatePost');
         });
 
         // Reset Demo
